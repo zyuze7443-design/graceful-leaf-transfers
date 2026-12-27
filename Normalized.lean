@@ -56,7 +56,7 @@ private lemma map_regular (hf : Set.InjOn f ↑X) (hg : Set.InjOn g ↑D)
   · exact forall_congr' fun x => forall_congr' fun hx => map_degree hg (he _ hx)
   · exact forall_congr' fun d => forall_congr' fun hd => map_degree hf (fun x hx => he _ hx _ hd)
 
-private lemma map_cycle (h : Cycle R X D) (hf : Set.InjOn f ↑X) (hg : Set.InjOn g ↑D)
+lemma map_cycle (h : Cycle R X D) (hf : Set.InjOn f ↑X) (hg : Set.InjOn g ↑D)
     (he : ∀ x ∈ X, ∀ d ∈ D, R x d ↔ S (f x) (g d)) :
     Cycle S (X.image f) (D.image g) := by
   refine ⟨image_nonempty.mpr h.1,(map_regular hf hg he).mpr h.2.1,?_⟩
@@ -71,7 +71,7 @@ private lemma map_cycle (h : Cycle R X D) (hf : Set.InjOn f ↑X) (hg : Set.InjO
   exact ⟨rfl,rfl⟩
 
 /-- Every invariant of edges is constant on a minimal regular pair. -/
-private lemma invariant (h : Cycle R X D) (w : ℕ → ℕ)
+lemma invariant (h : Cycle R X D) (w : ℕ → ℕ)
     (hw : ∀ x d, R x d → w x = w d) :
     ∃ r, (∀ x ∈ X, w x = r) ∧ (∀ d ∈ D, w d = r) := by
   obtain ⟨d₀,hd₀⟩ := h.1

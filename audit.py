@@ -31,6 +31,9 @@ def main():
         "Folded.exact_iff", "Folded.parent_exact_iff", "Folded.bounded_iff",
         "Folded.parent_path_iff", "Folded.bad5", "Folded.bad8", "Folded.bad9",
         "Folded.tree5", "Folded.tree8", "Folded.tree9", "Folded.Frame.graceful_iff",
+        "MatchingBound.cycle_bad", "Menu.uniform_iff", "Menu.realize_linear",
+        "Menu.high_tree_iff", "Menu.mixed_tree_iff", "Menu.four_tree_shift_exact",
+        "Menu.ap_exact", "Menu.mixed_sixteen", "Menu.mixed_sixteen_reflected",
     }
     if required - targets:
         sys.exit(f"Missing audit targets: {sorted(required - targets)}")

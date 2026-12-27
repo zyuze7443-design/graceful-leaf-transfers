@@ -21,6 +21,12 @@ This is a targeted comparison of the results in this repository with published w
 
 [FoldExact.lean](FoldExact.lean) also treats absolute differences for all positive movable labels distinct from the two nonzero parents. The unrestricted result still requires one parent at zero. The correspondence with matchings has to account for ties such as leaf 1 at parents 0 and 2. Neither the use of a matching representation nor the basic alternating-cycle argument is a priority claim. A follow-up search for the fixed-parent absolute-difference model, leaf reconfiguration and induced cycles with three offsets did not identify the same spacing-dependent bounds. This search is preliminary.
 
+## Four parents and finite sets of parents
+
+The four-parent question asks for the maximum size of an induced cycle in a bipartite graph with four prescribed offsets, considered up to translation, scaling and reversal in the high-leaf case. The comparison also covered chordal bipartite graphs, Toeplitz graphs, induced cycles and finite-state algorithms. We did not locate the same three gap patterns with sharp budgets 2, 4 and 7 in the material checked. This does not establish novelty.
+
+The [general criterion](MenuCriterion.lean) uses the alternating-cycle mechanism discussed above. A separate issue is whether every finite obstruction occurs on a gracefully labeled tree with the prescribed labels. The [linear construction](MenuMixed.lean) addresses that question directly. The [finite-state computation](SOLVER.md) uses path endpoints to track connectivity. We make no claim of priority for this algorithmic technique. The mixed four-parent upper bounds from that program remain outside the Lean proofs.
+
 ## Search trail
 
 The searches covered transfer lemmas and inverses, graceful tree reconfiguration, reflected pairs and anchor-based extensions, path ID-colorings, perfect matching switches, induced cycles in bipartite graphs with three offsets, and Lean formalizations on GitHub. Some related papers are recent preprints. A missing search result does not rule out other terminology, unpublished work, or concurrent discoveries.

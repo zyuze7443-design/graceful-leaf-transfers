@@ -1,8 +1,69 @@
 # Leaf transfers in gracefully labeled trees
 
-[中文说明与证明](README.zh-CN.md) · [Prior work](PRIOR_ART.md) · [Lean classification](FoldExact.lean) · [Tree constructions](TreeThresholds.lean)
+[中文说明与证明](README.zh-CN.md) · [Four-parent theorem](FourExact.lean) · [General criterion](MenuCriterion.lean) · [Finite-state solver](SOLVER.md) · [Prior work](PRIOR_ART.md)
 
 **How many leaves must move at once?** Fix a tree whose vertices have distinct labels from 0 through $m$, and whose edge lengths are exactly $1,\ldots,m$. Keep every label and every edge of the core fixed. Each designated leaf can change its parent, and each intermediate tree must still be graceful. A step costs the number of leaves whose parents change. The number of steps is unrestricted.
+
+## Four parents with all movable leaves above them
+
+Let the four parent labels be $a<b<c<d$. Every movable leaf has label greater than $d$ and may use any of the four parents. There are no degree constraints. **The three consecutive gaps determine the optimal uniform step budget.** Divide $(b-a,c-b,d-c)$ by their greatest common divisor and read them in either order.
+
+| Reduced gaps, up to reversal | Example parents | Least budget |
+|---|---|---:|
+| $(1,1,1)$ | 0, 1, 2, 3 | 2 |
+| $(1,1,2)$ | 0, 1, 2, 4 | 4 |
+| $(1,2,2)$ | 0, 1, 3, 5 | 7 |
+| All others | 0, 1, 2, 5 or 0, 1, 3, 4 | unbounded |
+
+The budget must suffice for every size, fixed core and pair of graceful completions. For instance, the gaps of $7,9,13,17$ reduce to $(1,2,2)$, so seven changes at once always suffice and are sometimes necessary. Unbounded means that for every proposed budget there is a pair of completions it cannot connect. See [`Menu.four_tree_shift_exact`](FourExact.lean) for the Lean theorem and the next section for its formal scope.
+
+### Why these three patterns?
+
+Translate the parents to $0,p,r,q$. If neither adjacent pair of gaps is equal, put $k=r-p$. Neither $k$ nor $q-k$ belongs to $\{p,r\}$. [SymmetricFour.lean](SymmetricFour.lean) builds two progressions of step $q$ offset by $k$, joining them at opposite ends with row $r$ and column $nq-p$. This gives induced cycles with $2n+1$ vertices on each side.
+
+Otherwise reflect if necessary so that $r=2p$. When $q$ divides none of $p,2p,3p,4p,5p$, [LongFour.lean](LongFour.lean) uses two paths from 0 to $3p+nq$. One takes steps $p,2p$ and then $n$ steps of size $q$. The other takes the $q$ steps first and then $p,2p$. Residues modulo $q$ rule out chords.
+
+Since $q>2p$, the remaining possibilities are $q=3p,4p,5p$ or $2q=5p$. The case $q=5p$ still admits arbitrarily large cycles by [FiveLong.lean](FiveLong.lean). The other three upper bounds follow from [interval neighborhoods](Progression.lean), [constraints at the maximum row](FourSmall.lean) and [a finite branching argument checked by the Lean kernel](FourSeven.lean). The last proof starts at a least column and expands vertices of degree below two. It proves the search complete for arbitrary input labels. [FourLower.lean](FourLower.lean) supplies the matching lower bounds.
+
+### A seven-leaf example
+
+For parents $0,1,3,5$ take a star at 0 on labels 0 through 48 excluding the seven leaves in the table. Redirect the edges from 12, 14, 16, 17 and 20 to 27, 32, 35, 38 and 43 respectively, keeping every other core edge fixed.
+
+| | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Leaf | 13 | 18 | 22 | 23 | 21 | 19 | 15 |
+| Missing length | 12 | 13 | 17 | 22 | 20 | 16 | 14 |
+| Parent A | 1 | 5 | 5 | 1 | 1 | 3 | 1 |
+| Parent B | 0 | 1 | 0 | 3 | 5 | 5 | 3 |
+
+Each leaf can supply just the length in its column or the next one, wrapping around at the end. The first choice forces all others. Exactly two completions exist, and they differ on all seven leaves.
+
+## A criterion for any finite set of parents
+
+Fix a common finite set $A$ of allowed parents. Form a bipartite graph on positive leaf labels $x\notin A$ and positive lengths $d$, joining $x$ to $d$ if $d=\lvert x-a\rvert$ for some $a\in A$. For the high-leaf model keep only rows larger than every parent.
+
+**For each positive integer $B$, all pairs of graceful completions can be connected with at most $B$ changes per step if and only if every finite induced cycle has at most $B$ vertices on each side.** An induced cycle has no extra edges between its vertices.
+
+1. Cancel the fixed edges. The movable leaves must match the missing lengths exactly. [MatchingBound.lean](MatchingBound.lean) splits changes along chords. If two parents give one leaf the same length, [MenuPaths.lean](MenuPaths.lean) accounts for that choice with a one-leaf move.
+2. On an induced cycle the two perfect matchings differ on every row. Passing between them must change every matched length at once. See [CycleHall.lean](CycleHall.lean) and [CycleLower.lean](CycleLower.lean).
+3. Every such finite obstruction occurs on an actual tree. [`Menu.realize_linear`](MenuMixed.lean) realizes any equally sized sets of eligible leaves $X$ and positive missing lengths $D$. If $A,X,D$ are bounded by $N$, labels through $3N$ suffice.
+
+For the last step, start with a star at 0 on the labels through $3N$ outside $X$. Pair the elements $y$ of $D\setminus X$ bijectively with the elements $z$ of $X\setminus D$. Set $u=2N+1-\min(y,z)$ for each pair. Replace $(0,y),(0,u)$ by $(y,u+y),(u,u+z)$. Lengths $y,u$ become $u,z$. The values $u$ are distinct and lie in $(N,2N]$. The new neighbors lie in $(2N,3N]$ and remain adjacent to 0. The missing lengths are now exactly $D$, and adding the movable leaves gives a tree of height at most three.
+
+[MenuCriterion.lean](MenuCriterion.lean) proves the criterion for all finite assignment instances and for the explicit class of trees with cores of depth at most two (`uniform_iff`, `mixed_tree_iff`, `high_tree_iff`). The cancellation argument above applies to any fixed core with a graceful completion. The shallow trees already realize every obstruction. As an application, `ap_exact` gives the sharp budget two for $0,g,2g,\ldots,ng$ with $g>0$ and $n\ge2$, even with leaves between parents.
+
+## Four parents with leaves allowed between them
+
+Multiply every parent in each row by $g$. **Lean proves the lower bounds in this table. The matching upper bounds come from a separate Python computation and have not been formalized in Lean.**
+
+| Base parents | $g=1$ | $g=2$ | $g\ge3$ |
+|---|---:|---:|---:|
+| 0, 1, 2, 4 | 4 | 5 | 10 |
+| 0, 2, 3, 4 | 4 | 4 | 8 |
+| 0, 1, 3, 5 | 7 | 8 | 16 |
+| 0, 2, 4, 5 | 8 | 8 | 16 |
+
+For $0,3,9,15$ the high-leaf budget is exactly seven. Allowing lower labels forces **at least sixteen** in some instances. [MixedLower.lean](MixedLower.lean) checks the cycles, and [MixedScale.lean](MixedScale.lean) extends the last column to all $g\ge3$. [check_solver.py](check_solver.py) reconstructs both 16-row examples as graceful trees. See [SOLVER.md](SOLVER.md) for how to reproduce and interpret the upper-bound computation. Any case already unbounded for high leaves remains unbounded here.
 
 ## Three parents with unrestricted leaf labels
 
@@ -110,6 +171,8 @@ lake exe cache get
 ./verify.sh
 ```
 
-The toolchain and mathlib are pinned to v4.36.0. The script builds the project, imports [GracefulTransfers.lean](GracefulTransfers.lean) and checks the axiom dependencies of marked results against `propext`, `Classical.choice` and `Quot.sound`. The independent Python checks reconstruct edges and test finite instances. They include 197,559 assignments across 15 large-span examples and 737 cycle and tree checks with up to 2,051 movable leaves. [check_folded.py](check_folded.py) also exhausts all 26,730 parent assignments across six mixed-label trees and separately enumerates induced cycles with leaf labels up to $10g$. The Lean bounds cover all sizes.
+The toolchain and mathlib are pinned to v4.36.0. The script builds the project, imports [GracefulTransfers.lean](GracefulTransfers.lean) and checks the axiom dependencies of marked results against `propext`, `Classical.choice` and `Quot.sound`. The independent Python checks reconstruct edges and test finite instances. They include 197,559 assignments across 15 large-span examples and 737 cycle and tree checks with up to 2,051 movable leaves. [check_folded.py](check_folded.py) also exhausts all 26,730 parent assignments across six mixed-label trees and separately enumerates induced cycles with leaf labels up to $10g$. The three-parent Lean theorems cover all sizes.
+
+[check_menus.py](check_menus.py) checks 14 four-parent cycles and both alternating trees for each, exhausting 51,536 assignments on the smaller examples. [check_solver.py](check_solver.py) compares the solver with proven results on 78 inputs, then checks the twelve mixed-label entries and both 16-row tree examples.
 
 The proofs and supporting material were developed with assistance from OpenAI Codex and checked locally. [Prior work](PRIOR_ART.md) explains which arguments follow known theory and where the search was inconclusive. No claim of priority is made.
