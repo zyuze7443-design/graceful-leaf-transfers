@@ -5,6 +5,6 @@ public import ThreeParents
 public import Unbounded
 public import FixedTrees
 public import SmallMoves
-public import Exact
+public import TreeThresholds
 
 /-! # Reconfiguration of gracefully labeled trees by leaf transfers -/

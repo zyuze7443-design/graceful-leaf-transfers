@@ -17,6 +17,10 @@ This is a targeted comparison of the results in this repository with published w
 - **Which edges may move matters.** [Younso, *Reconfiguring gracefully labeled trees with a unit-edge exchange*, §1](https://hexagonmath.org/pdf/2612.01471v1#page=1) allows changes to the unit edge and one other edge while preserving a specified suffix of lengths. In the present problem the core edges are fixed, the same vertices must remain pendant, and a fixed parent set is prescribed. A route in the former model can leave our state space.
 - **The more specific question.** Can one prescribed set of three parent labels force unbounded changes on actual trees? When the leaves are above all three parents, how does the answer depend on the two gaps between the parents? We did not locate the same normalized-span classification or the all-sizes construction for the fixed set $\{0,1,4\}$ in the material checked. The fixed-parent constructions and proofs in this repository should be evaluated on their precise statements. No priority claim is made.
 
+## When leaf labels may fall between the parents
+
+[FoldExact.lean](FoldExact.lean) also treats absolute differences for all positive movable labels distinct from the two nonzero parents. The unrestricted result still requires one parent at zero. The correspondence with matchings has to account for ties such as leaf 1 at parents 0 and 2. Neither the use of a matching representation nor the basic alternating-cycle argument is a priority claim. A follow-up search for the fixed-parent absolute-difference model, leaf reconfiguration and induced cycles with three offsets did not identify the same spacing-dependent bounds. This search is preliminary.
+
 ## Search trail
 
 The searches covered transfer lemmas and inverses, graceful tree reconfiguration, reflected pairs and anchor-based extensions, path ID-colorings, perfect matching switches, induced cycles in bipartite graphs with three offsets, and Lean formalizations on GitHub. Some related papers are recent preprints. A missing search result does not rule out other terminology, unpublished work, or concurrent discoveries.

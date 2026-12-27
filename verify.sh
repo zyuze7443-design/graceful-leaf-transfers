@@ -7,3 +7,4 @@ lake build
 python3 -I audit.py
 python3 -I check_examples.py
 python3 -I check_fixed.py
+python3 -I check_folded.py

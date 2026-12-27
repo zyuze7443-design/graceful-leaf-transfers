@@ -28,6 +28,9 @@ def main():
         "SmallMoves.sharp_two", "SmallMoves.sharp_three",
         "Normalized.normalized_reachable_two", "Normalized.normalized_reachable_three",
         "Dichotomy.uniform_iff", "Dichotomy.exact_iff",
+        "Folded.exact_iff", "Folded.parent_exact_iff", "Folded.bounded_iff",
+        "Folded.parent_path_iff", "Folded.bad5", "Folded.bad8", "Folded.bad9",
+        "Folded.tree5", "Folded.tree8", "Folded.tree9", "Folded.Frame.graceful_iff",
     }
     if required - targets:
         sys.exit(f"Missing audit targets: {sorted(required - targets)}")

@@ -9,4 +9,11 @@ rev = "v4.36.0"
 
 [[lean_lib]]
 name = "GracefulTransfers"
-roots = ["GracefulTransfers", "LeafTransfer", "ThreeParents", "Unbounded", "FixedAnchors", "SpanThree", "WideTriple", "WideMatch", "StarCore", "FixedTrees", "MatchingBound", "SmallMoves", "Normalized", "Dichotomy", "Exact"]
+roots = [
+  "GracefulTransfers", "LeafTransfer", "ThreeParents", "Unbounded", "FixedAnchors",
+  "SpanThree", "WideTriple", "WideMatch", "StarCore", "FixedTrees", "MatchingBound",
+  "SmallMoves", "Normalized", "Dichotomy", "Exact", "Folded", "FoldCard", "ParentMoves",
+  "FoldTwo", "FoldResidue", "FoldMiddle", "FoldTiny", "FoldTop", "FoldTopTwo", "FoldRestrict",
+  "FoldLower", "FoldWitness", "FoldExact", "FrameDef", "FoldTrees", "FrameNine",
+  "FrameEight", "TreeThresholds"
+]
